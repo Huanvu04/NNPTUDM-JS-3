@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Sản phẩm - API</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .controls { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        /* CSS: 1 dòng đen 1 dòng trắng & Hiển thị hình ảnh */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        
+        /* Hiệu ứng dòng kẻ (Zebra striping) */
+        tr:nth-child(even) { background-color: #f2f2f2; color: #000; }
+        tr:nth-child(odd) { background-color: #333; color: #fff; }
+        th { background-color: #4CAF50; color: white; }
+
+        img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; }
+        .pagination { margin-top: 20px; display: flex; gap: 5px; }
+        button { cursor: pointer; padding: 5px 10px; }
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover; /* Giữ ảnh không bị méo */
+            border-radius: 4px;
+            margin-right: 5px;
+            background-color: #eee; /* Màu nền nhẹ khi ảnh chưa load xong */
+            display: inline-block;
+        }
+
+        .img-container {
+            min-width: 100px; /* Đảm bảo cột hình ảnh đủ rộng */
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Danh Sách Sản Phẩm</h2>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Tìm kiếm theo tiêu đề..." oninput="handleSearch()">
+        
+        <select id="sortSelect" onchange="handleSort()">
+            <option value="">Sắp xếp</option>
+            <option value="price-asc">Giá tăng dần</option>
+            <option value="price-desc">Giá giảm dần</option>
+            <option value="title-asc">Tên A-Z</option>
+            <option value="title-desc">Tên Z-A</option>
+        </select>
+
+        <select id="limitSelect" onchange="handleLimitChange()">
+            <option value="5">5 mỗi trang</option>
+            <option value="10">10 mỗi trang</option>
+            <option value="20">20 mỗi trang</option>
+        </select>
+    </div>
+
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Hình ảnh</th>
+                <th>Tiêu đề</th>
+                <th>Giá ($)</th>
+                <th>Mô tả</th>
+            </tr>
+        </thead>
+        <tbody id="productBody"></tbody>
+    </table>
+
+    <div id="pagination" class="pagination"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
